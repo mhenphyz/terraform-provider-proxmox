@@ -2,6 +2,10 @@ module github.com/Telmate/terraform-provider-proxmox/v2
 
 go 1.26.2
 
+// TODO(local-dev): remove once the node-network commits land in Telmate/proxmox-api-go upstream
+// and go.mod is bumped to the published pseudo-version.
+replace github.com/Telmate/proxmox-api-go => ../proxmox-api-go
+
 require (
 	github.com/Telmate/proxmox-api-go v0.0.0-20261021131015-83e6a724b0ba
 	github.com/google/uuid v1.6.0
@@ -13,6 +17,7 @@ require (
 )
 
 require (
+	github.com/coder/websocket v1.8.15 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/hashicorp/go-retryablehttp v0.7.8 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect

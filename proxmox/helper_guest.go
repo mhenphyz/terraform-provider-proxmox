@@ -21,7 +21,7 @@ func guestDelete(ctx context.Context, d *schema.ResourceData, meta any, kind str
 	guestID := pveSDK.GuestID(rawID)
 
 	if _, err := client.Guest.Delete(ctx, *pveSDK.NewVmRef(guestID)); err != nil {
-		if errors.Is(err, pveSDK.Error.GuestDoesNotExist()) {
+		if errors.Is(err, pveSDK.Error.ResourceDoesNotExist()) {
 			return diag.Diagnostics{{
 				Summary:  "guest of type " + kind + " with ID " + guestID.String() + " already removed",
 				Severity: diag.Warning}}
