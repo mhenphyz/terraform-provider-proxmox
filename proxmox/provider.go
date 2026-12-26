@@ -210,7 +210,7 @@ func Provider() *schema.Provider {
 			"proxmox_pool":            resourcePool(),
 			"proxmox_cloud_init_disk": resourceCloudInitDisk(),
 			"proxmox_storage_iso":     resourceStorageIso(),
-			// TODO - proxmox_bridge
+			"proxmox_node_network":    resourceNodeNetwork(),
 			// TODO - proxmox_vm_qemu_template
 		},
 
